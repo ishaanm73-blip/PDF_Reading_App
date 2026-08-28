@@ -23,8 +23,10 @@ if st.button("Ask"):
     if not question.strip():
         st.error("Please ask a question")
     else:
-        params = {"question":question}
-        response = requests.get(f"{BACKEND_URL}/ask",params=params)
+        response = requests.post(
+            f"{BACKEND_URL}/ask",
+            json={"question": question, "history": []},
+        )
         if response.status_code==200:
             data = response.json()
             st.subheader("Answer")

@@ -1,0 +1,25 @@
+# Python
+__pycache__/
+*.py[cod]
+.venv/
+venv/
+.env
+.env.*
+!.env.example
+
+# Runtime data
+/temp/
+/chroma_store/
+
+# Node
+node_modules/
+dist/
+*.log
+
+# Firebase
+.firebase/
+
+# OS and editor
+.DS_Store
+.vscode/*
+!.vscode/extensions.json

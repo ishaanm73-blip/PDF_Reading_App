@@ -1,14 +1,14 @@
 from fastapi import APIRouter
-from backend.app.ser.embeddings import client
+from backend.app.ser import embeddings
 
 router = APIRouter()
 
 @router.post("/reset")
 def reset_collection():
     try:
-        client.delete_collection("documents")
+        embeddings.client.delete_collection("documents")
     except:
         pass
 
-    client.get_or_create_collection("documents")
+    embeddings.collection = embeddings.client.get_or_create_collection("documents")
     return {"message": "Vector database cleared!"}
